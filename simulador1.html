@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnfoqueEscolar - Chequeo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="barra">
+        <div class="nav-wrapper container">
+            <a href="Menu.html" class="brand-logo"><i class="material-icons">school</i>EnfoqueEscolar</a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="Menu.html"><i class="material-icons left">home</i>Inicio</a></li>
+                <li class="active"><a href="simulador1.html"><i class="material-icons left">fact_check</i>Chequeo</a></li>
+                <li><a href="simulador.html"><i class="material-icons left">visibility</i>Enfoque</a></li>
+                <li><a href="compromisos.html"><i class="material-icons left">playlist_add_check</i>Compromisos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container espacio">
+        <h4>Chequeo de hábitos</h4>
+        <p>Marca las opciones que se parezcan a lo que haces en clase y revisa tu resultado:</p>
+
+        <!-- Casillas de selección para calcular el nivel de distracción -->
+        <div class="card-panel">
+            <p>
+                <label>
+                    <input type="checkbox" id="chkAudifonos">
+                    <span>Uso audífonos durante la clase</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" id="chkCelular">
+                    <span>Reviso el celular seguido aunque no haya actividad libre</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" id="chkNotificaciones">
+                    <span>Me distraigo con mensajes, juegos o redes sociales</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" id="chkApuntes">
+                    <span>Me atraso en apuntes por estar en el celular</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="checkbox" id="chkExamen">
+                    <span>He usado o pensado usar el celular en exámenes</span>
+                </label>
+            </p>
+
+            <button type="button" id="btnChecar" class="btn boton-oscuro waves-effect waves-light">
+                <i class="material-icons left">analytics</i>Revisar
+            </button>
+
+            <!-- Aquí se muestra el diagnóstico de la función -->
+            <div id="respuestaChequeo" class="resultado">
+                Aquí saldrá tu resultado.
+            </div>
+        </div>
+
+        <!-- Recomendaciones abajo para rellenar bien la sección -->
+        <div class="card-panel">
+            <h5>¿Qué hacer según tu resultado?</h5>
+            <p><b>Si sacaste bajo:</b> Sigue así, mantén tu ritmo y ayuda a no distraer a tus compañeros.</p>
+            <p><b>Si sacaste medio:</b> Pon el celular en silencio o guárdalo en tu mochila mientras explican.</p>
+            <p><b>Si sacaste alto:</b> Deja el celular lejos en clase y en exámenes, y arma un repaso corto antes de evaluar.</p>
+        </div>
+    </main>
+
+    <footer class="page-footer barra">
+        <div class="container">
+            <p class="white-text">EnfoqueEscolar · Equipo: Santiago, Cristian, Cesar</p>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">© 2026 Proyecto Escolar</div>
+        </div>
+    </footer>
+
+    <!-- Script al final del body para que ya existan los elementos HTML -->
+    <script>
+        // Suma puntos según las casillas marcadas y muestra el nivel de distracción
+        function revisarNivelCelular() {
+            let puntos = 0;
+
+            if (document.getElementById("chkAudifonos").checked) {
+                puntos = puntos + 1;
+            }
+            if (document.getElementById("chkCelular").checked) {
+                puntos = puntos + 1;
+            }
+            if (document.getElementById("chkNotificaciones").checked) {
+                puntos = puntos + 1;
+            }
+            if (document.getElementById("chkApuntes").checked) {
+                puntos = puntos + 1;
+            }
+            if (document.getElementById("chkExamen").checked) {
+                puntos = puntos + 2;
+            }
+
+            const caja = document.getElementById("respuestaChequeo");
+
+            // Evalúa el puntaje total para mostrar el mensaje correspondiente
+            if (puntos === 0) {
+                caja.innerHTML = "<b>Bajo:</b> Muy buen control. Mantienes tu atención en clase sin depender del celular.";
+            } else if (puntos <= 2) {
+                caja.innerHTML = "<b>Medio:</b> Hay distracciones con celular o audífonos. Intenta guardarlo al iniciar la clase.";
+            } else if (puntos <= 4) {
+                caja.innerHTML = "<b>Alto:</b> El celular o los audífonos ya te están quitando atención y apuntes en clase.";
+            } else {
+                caja.innerHTML = "<b>Muy alto:</b> Mucha distracción y riesgo fuerte en exámenes. Mejor deja el celular guardado y repasa antes.";
+            }
+        }
+
+        // Ejecuta la función al dar clic en el botón "Revisar"
+        document.getElementById("btnChecar").addEventListener("click", revisarNivelCelular);
+    </script>
+</body>
+</html>
