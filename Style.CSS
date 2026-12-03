@@ -1,0 +1,39 @@
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.barra {
+    background-color: #162438;
+}
+
+.espacio {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.boton-oscuro {
+    background-color: #1e3a5f;
+    margin-top: 10px;
+}
+
+.boton-oscuro:hover {
+    background-color: #162438;
+}
+
+.icono-oscuro {
+    color: #1e3a5f;
+}
+
+.resultado {
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #e2e8f0;
+    border-left: 4px solid #1e3a5f;
+}
