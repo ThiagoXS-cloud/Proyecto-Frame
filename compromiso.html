@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnfoqueEscolar - Compromisos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="Style.CSS">
+</head>
+<body>
+
+    <nav class="barra">
+        <div class="nav-wrapper container">
+            <a href="Menu.html" class="brand-logo"><i class="material-icons">school</i>EnfoqueEscolar</a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="Menu.html"><i class="material-icons left">home</i>Inicio</a></li>
+                <li><a href="simulador1.html"><i class="material-icons left">fact_check</i>Chequeo</a></li>
+                <li><a href="simulador.html"><i class="material-icons left">visibility</i>Enfoque</a></li>
+                <li class="active"><a href="compromisos.html"><i class="material-icons left">playlist_add_check</i>Compromisos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container espacio">
+        <h4>Compromisos para clase y exámenes</h4>
+        <p>Escribe un compromiso personal para evitar distracciones:</p>
+
+        <!-- Caja para escribir y agregar compromisos -->
+        <div class="card-panel">
+            <div class="input-field">
+                <input type="text" id="texto" placeholder="Ej. Guardar el celular en la mochila al entrar">
+            </div>
+
+            <button type="button" onclick="agregar()" class="btn boton-oscuro waves-effect waves-light">
+                <i class="material-icons left">add</i>Agregar compromiso
+            </button>
+
+            <!-- Lista donde se van guardando los compromisos -->
+            <ul id="lista" class="collection"></ul>
+        </div>
+    </main>
+
+    <footer class="page-footer barra">
+        <div class="container">
+            <p class="white-text">EnfoqueEscolar · Equipo: Santiago, Cristian, Cesar</p>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">© 2026 Proyecto Escolar</div>
+        </div>
+    </footer>
+
+    <script>
+        // Agrega el compromiso escrito a la lista si no está vacío
+        function agregar() {
+            let texto = document.getElementById("texto").value;
+
+            if (texto.trim() !== "") {
+                let elemento = document.createElement("li");
+                elemento.className = "collection-item";
+                elemento.textContent = texto;
+
+                document.getElementById("lista").appendChild(elemento);
+                document.getElementById("texto").value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
