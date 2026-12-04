@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnfoqueEscolar - Simulador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="Style.CSS">
+</head>
+<body>
+
+    <nav class="barra">
+        <div class="nav-wrapper container">
+            <a href="Menu.html" class="brand-logo"><i class="material-icons">school</i>EnfoqueEscolar</a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="Menu.html"><i class="material-icons left">home</i>Inicio</a></li>
+                <li><a href="simulador1.html"><i class="material-icons left">fact_check</i>Chequeo</a></li>
+                <li class="active"><a href="simulador.html"><i class="material-icons left">visibility</i>Enfoque</a></li>
+                <li><a href="compromisos.html"><i class="material-icons left">playlist_add_check</i>Compromisos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container espacio">
+        <h4>Simulador de escenarios</h4>
+        <p>Elige una situación y presiona el botón para ver qué pasa:</p>
+
+        <!-- Opciones del simulador -->
+        <div class="card-panel">
+            <p>
+                <label>
+                    <input name="escenario" type="radio" value="guardar">
+                    <span>Guardar el celular y estar sin audífonos</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input name="escenario" type="radio" value="audifonos">
+                    <span>Traer audífonos durante la clase</span>
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input name="escenario" type="radio" value="examen">
+                    <span>Usar el celular durante un examen</span>
+                </label>
+            </p>
+
+            <button type="button" id="btnChecar" class="btn boton-oscuro waves-effect waves-light">
+                <i class="material-icons left">play_arrow</i>Ver consecuencia
+            </button>
+
+            <!-- Resultado de la opción elegida -->
+            <div id="respuestaChequeo" class="resultado">
+                Aquí aparecerá la consecuencia.
+            </div>
+        </div>
+    </main>
+
+    <footer class="page-footer barra">
+        <div class="container">
+            <p class="white-text">EnfoqueEscolar · Equipo: Santiago, Cristian, Cesar</p>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">© 2026 Proyecto Escolar</div>
+        </div>
+    </footer>
+
+    <script>
+        // Muestra la consecuencia según la opción seleccionada
+        function mostrarConsecuencia() {
+            const opcion = document.querySelector('input[name="escenario"]:checked');
+            const resultado = document.getElementById("respuestaChequeo");
+
+            if (!opcion) {
+                resultado.innerHTML = "Selecciona una opción.";
+                return;
+            }
+
+            switch (opcion.value) {
+                case "guardar":
+                    resultado.innerHTML =
+                        "<b>Buen hábito:</b> Escuchas bien las indicaciones, entiendes mejor y presentas sin estrés.";
+                    break;
+
+                case "audifonos":
+                    resultado.innerHTML =
+                        "<b>Consecuencia:</b> Los audífonos pueden distraerte y hacer que pierdas información importante de la clase.";
+                    break;
+
+                case "examen":
+                    resultado.innerHTML =
+                        "<b>Consecuencia grave:</b> Usar el celular en un examen puede ocasionar sanciones y afectar tu calificación.";
+                    break;
+            }
+        }
+
+        // Activa la función al dar clic en el botón
+        document.getElementById("btnChecar")
+            .addEventListener("click", mostrarConsecuencia);
+    </script>
+</body>
+</html>
